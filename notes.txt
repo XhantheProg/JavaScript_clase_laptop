@@ -1,0 +1,157 @@
+// ============================================
+// NOTARIO: DOM EN JAVASCRIPT
+// ============================================
+
+// ¿QUÉ ES EL DOM?
+// El DOM (Document Object Model) es una representación en árbol de los elementos HTML.
+// Permite a JavaScript acceder, modificar y manipular elementos de la página web.
+
+// ============================================
+// COMANDOS MÁS USADOS
+// ============================================
+
+// 1. SELECCIONAR ELEMENTOS
+// --------------------------------
+
+// getElementById - Selecciona por ID
+const elemento = document.getElementById('miId');
+
+// querySelector - Selecciona el primer elemento que coincida
+const elemento2 = document.querySelector('.miClase');
+const elemento3 = document.querySelector('#miId');
+const elemento4 = document.querySelector('div > p');
+
+// querySelectorAll - Selecciona todos los elementos que coincidan
+const elementos = document.querySelectorAll('.miClase');
+
+// getElementsByClassName - Selecciona por clase
+const elementos2 = document.getElementsByClassName('miClase');
+
+// getElementsByTagName - Selecciona por etiqueta
+const parrafos = document.getElementsByTagName('p');
+
+
+// 2. MODIFICAR CONTENIDO
+// --------------------------------
+
+// Cambiar texto
+elemento.textContent = 'Nuevo texto';
+
+// Cambiar HTML
+elemento.innerHTML = '<strong>Texto en bold</strong>';
+
+// Cambiar atributos
+elemento.setAttribute('class', 'nueva-clase');
+elemento.getAttribute('id');
+elemento.removeAttribute('disabled');
+
+
+// 3. MODIFICAR ESTILOS
+// --------------------------------
+
+// Cambiar estilos CSS directamente
+elemento.style.color = 'red';
+elemento.style.backgroundColor = 'blue';
+elemento.style.fontSize = '20px';
+
+// Agregar/Remover clases CSS
+elemento.classList.add('activo');
+elemento.classList.remove('inactivo');
+elemento.classList.toggle('visible');
+
+
+// 4. CREAR Y ELIMINAR ELEMENTOS
+// --------------------------------
+
+// Crear un nuevo elemento
+const nuevoDiv = document.createElement('div');
+nuevoDiv.textContent = 'Contenido nuevo';
+
+// Agregar elemento al DOM
+document.body.appendChild(nuevoDiv);
+
+// Insertar elemento en posición específica
+elemento.insertBefore(nuevoDiv, elemento.firstChild);
+
+// Eliminar elemento
+elemento.remove();
+// O también
+elemento.parentElement.removeChild(elemento);
+
+
+// 5. NAVEGAR POR EL DOM
+// --------------------------------
+
+// Acceder a elemento padre
+const padre = elemento.parentElement;
+
+// Acceder a hijos
+const primerHijo = elemento.firstChild;
+const ultimoHijo = elemento.lastChild;
+const hijos = elemento.children;
+
+// Acceder a hermanos
+const siguiente = elemento.nextElementSibling;
+const anterior = elemento.previousElementSibling;
+
+
+// 6. ESCUCHAR EVENTOS
+// --------------------------------
+
+// Click
+elemento.addEventListener('click', function() {
+    console.log('Elemento clickeado');
+});
+
+// Cambio en input
+const input = document.querySelector('input');
+input.addEventListener('change', function(event) {
+    console.log('Nuevo valor:', event.target.value);
+});
+
+// Envío de formulario
+const formulario = document.querySelector('form');
+formulario.addEventListener('submit', function(event) {
+    event.preventDefault(); // Evita recargar la página
+    console.log('Formulario enviado');
+});
+
+// Mouseover, mouseleave
+elemento.addEventListener('mouseover', () => console.log('Ratón encima'));
+elemento.addEventListener('mouseleave', () => console.log('Ratón fuera'));
+
+
+// ============================================
+// PUNTOS IMPORTANTES
+// ============================================
+
+/*
+1. RENDIMIENTO
+     - Almacena referencias a elementos en variables en lugar de selectores repetidos
+     - Usa clases CSS para cambios de estilo en lugar de propiedades inline
+
+2. SEGURIDAD
+     - Evita usar innerHTML con datos del usuario (riesgo de XSS)
+     - Usa textContent para contenido de texto seguro
+
+3. EVENT DELEGATION
+     - Para elementos dinámicos, agrega listeners al padre
+     - Usa event.target para detectar el elemento clickeado
+
+4. DOCUMENT READY
+     - Asegúrate de que el script se ejecute después de cargar el HTML
+     - Coloca scripts al final del body o usa addEventListener('DOMContentLoaded')
+
+5. QUERYSELECTOR vs GETELEMENTBYID
+     - querySelector es más flexible pero más lento
+     - getElementById es más rápido pero menos flexible
+
+6. EVENT OBJECT
+     - event.target = elemento que disparó el evento
+     - event.preventDefault() = evita comportamiento por defecto
+     - event.stopPropagation() = detiene propagación del evento
+
+7. MEMORY LEAKS
+     - Remueve event listeners cuando no los necesites
+     - elemento.removeEventListener('click', nombreFuncion)
+*/
